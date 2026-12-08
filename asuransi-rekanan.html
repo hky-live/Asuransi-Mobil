@@ -7,41 +7,535 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Asuransi Rekanan | Asuransi Mobil Mudah</title>
 <link href="/favicon.png" rel="icon" type="image/png"/>
-
-
-
-<script id="amm-theme-init">try{document.documentElement.dataset.ammTheme=localStorage.getItem('amm-theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.ammTheme='light'}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
 <style>
-body{display:flex;flex-direction:column;min-height:100vh}
-.main-content{flex:1;padding:clamp(40px,6vw,72px) 0 var(--section)}
-.main-content h1{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.03em;line-height:1.08;max-width:18ch;margin-bottom:16px}
-.subtitle{max-width:56ch;margin-bottom:48px;color:var(--muted)}
-.slider{position:relative;overflow:hidden;padding:32px 0;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
-.slider::before,.slider::after{content:"";position:absolute;top:0;z-index:2;width:80px;height:100%;pointer-events:none}
-.slider::before{left:0;background:linear-gradient(to right,var(--surface),transparent)}
-.slider::after{right:0;background:linear-gradient(to left,var(--surface),transparent)}
-.slider:hover .slide-track{animation-play-state:paused}
-.slide-track{display:flex;width:max-content;animation:scrollInfinite 45s linear infinite}
-.slide{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;width:200px;height:112px;margin:0 12px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:4px}
-.slide img{max-width:140px;max-height:55px;margin-bottom:8px;object-fit:contain}
-.slide span{font-size:.75rem;font-weight:600;line-height:1.3;text-align:center;color:#334155}
-@keyframes scrollInfinite{to{transform:translateX(-50%)}}
-@keyframes scrollVertical{from{transform:translateY(-50%)}to{transform:translateY(0)}}
-@media (max-width:768px){
-  .slider{height:440px;padding:12px 0}
-  .slider::before,.slider::after{left:0;right:0;width:100%;height:48px}
-  .slider::before{top:0;background:linear-gradient(to bottom,var(--surface),transparent)}
-  .slider::after{top:auto;bottom:0;background:linear-gradient(to top,var(--surface),transparent)}
-  .slide-track{width:100%;flex-direction:column;align-items:center;animation:scrollVertical 45s linear infinite}
-  .slide{width:min(280px,calc(100% - 30px));height:100px;margin:10px auto}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Menu Navigasi */
+    .navbar {
+      background-color: #0f172a;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .navbar a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      transition: color 0.2s;
+    }
+
+    .navbar a:hover, .navbar a.active {
+      color: #38bdf8;
+    }
+
+    /* Konten Utama */
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 40px 20px;
+      border-radius: 14px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 26px;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    p.subtitle {
+      color: #64748b;
+      font-size: 15px;
+      margin-bottom: 35px;
+    }
+
+    /* Area Slider Logo Berjalan */
+    .slider {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      background: #f1f5f9;
+      padding: 28px 0;
+      border-radius: 10px;
+    }
+
+    /* Efek bayangan halus di tepi kiri dan kanan */
+    .slider::before,
+    .slider::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 80px;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .slider::before {
+      left: 0;
+      background: linear-gradient(to right, #f1f5f9, transparent);
+    }
+
+    .slider::after {
+      right: 0;
+      background: linear-gradient(to left, #f1f5f9, transparent);
+    }
+
+    /* Jeda sebentar jika kursor diarahkan ke logo */
+    .slider:hover .slide-track {
+      animation-play-state: paused;
+    }
+
+    /* Jalur Animasi Pelan & Terus Menerus */
+    .slide-track {
+      display: flex;
+      width: max-content;
+      /* Ubah 45s menjadi 60s jika ingin lebih pelan lagi */
+      animation: scrollInfinite 45s linear infinite;
+    }
+
+    .slide {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 200px;
+      height: 110px;
+      margin: 0 15px;
+      background: #ffffff;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      padding: 12px;
+      flex-shrink: 0;
+    }
+
+    .slide img {
+      max-width: 140px;
+      max-height: 55px;
+      object-fit: contain;
+      margin-bottom: 6px;
+    }
+
+    .slide span {
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    /* Animasi menyambung tepat di titik tengah (50%) */
+    @keyframes scrollInfinite {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* Khusus mobile: logo bergerak vertikal dari atas ke bawah.
+       Tampilan desktop tetap menggunakan slider horizontal. */
+    @keyframes scrollVertical {
+      0% {
+        transform: translateY(-50%);
+      }
+      100% {
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .slider {
+        height: 420px;
+        padding: 10px 0;
+      }
+
+      .slider::before,
+      .slider::after {
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: 48px;
+      }
+
+      .slider::before {
+        top: 0;
+        bottom: auto;
+        background: linear-gradient(to bottom, #f1f5f9, transparent);
+      }
+
+      .slider::after {
+        top: auto;
+        bottom: 0;
+        background: linear-gradient(to top, #f1f5f9, transparent);
+      }
+
+      .slide-track {
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        animation: scrollVertical 45s linear infinite;
+      }
+
+      .slide {
+        width: min(280px, calc(100% - 30px));
+        height: 100px;
+        margin: 10px auto;
+      }
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #0f172a;
+      color: #94a3b8;
+      font-size: 13px;
+    }
+  </style>
+<style>
+/* Header and footer are intentionally matched to index.html. Scoped overrides
+   prevent each page's original form/content CSS from changing shared layout. */
+:root { --primary:#0F4C81; --primary-dark:#0A355C; --accent:#F59E0B; --white:#FFFFFF; --text-dark:#1E293B; }
+body > header.site-header {
+  display:block !important; position:sticky !important; top:0 !important; z-index:100 !important;
+  width:100% !important; height:auto !important; min-height:0 !important;
+  margin:0 !important; padding:0 !important; text-align:left !important;
+  color:var(--text-dark) !important; background:#FFFFFF !important;
+  background-image:none !important; box-shadow:0 2px 10px rgba(0,0,0,0.05) !important;
+  border:0 !important;
 }
-@media (prefers-reduced-motion:reduce){
-  .slider{overflow-x:auto}
-  .slide-track{animation:none!important}
+body > header.site-header > .container.nav-wrapper {
+  display:flex !important; width:100% !important; max-width:1140px !important;
+  height:75px !important; min-height:75px !important; margin:0 auto !important;
+  padding:0 20px !important; align-items:center !important; justify-content:space-between !important;
+  gap:0 !important; grid-template-columns:none !important; background:transparent !important;
+  border:0 !important; border-radius:0 !important; box-shadow:none !important;
+}
+body > header.site-header .logo {
+  display:inline-block !important; margin:0 !important; padding:0 !important;
+  color:#0F4C81 !important; font-family:inherit !important; font-size:1.35rem !important;
+  line-height:1.6 !important; font-weight:700 !important; text-decoration:none !important;
+  white-space:nowrap !important; background:transparent !important; border:0 !important;
+}
+body > header.site-header .logo span { color:#F59E0B !important; }
+body > header.site-header .nav-links {
+  display:flex !important; flex-direction:row !important; flex-wrap:nowrap !important;
+  align-items:center !important; justify-content:flex-end !important; gap:28px !important;
+  margin:0 !important; padding:0 !important; background:transparent !important;
+  color:#1E293B !important; font-size:0.95rem !important; font-weight:500 !important;
+  border:0 !important; box-shadow:none !important;
+}
+body > header.site-header .nav-links a {
+  display:inline !important; margin:0 !important; padding:0 !important; color:#1E293B !important;
+  font-family:inherit !important; font-size:0.95rem !important; line-height:1.6 !important;
+  font-weight:500 !important; text-decoration:none !important; background:transparent !important;
+  border:0 !important; border-radius:0 !important; box-shadow:none !important;
+}
+body > header.site-header .nav-links a:hover { color:#0F4C81 !important; }
+body > footer {
+  display:block !important; width:100% !important; margin:0 !important; margin-top:0 !important;
+  padding:50px 0 30px !important; text-align:left !important; font-size:16px !important;
+  line-height:1.6 !important; color:#CBD5E1 !important; background:#0F172A !important;
+  background-image:none !important; border:0 !important; box-shadow:none !important;
+}
+body > footer > .container {
+  display:block !important; width:100% !important; max-width:1140px !important;
+  margin:0 auto !important; padding:0 20px !important; grid-template-columns:none !important;
+  gap:0 !important; background:transparent !important; border:0 !important;
+  border-radius:0 !important; box-shadow:none !important;
+}
+body > footer .footer-grid {
+  display:grid !important; grid-template-columns:1.5fr 1fr 1fr !important;
+  gap:30px !important; margin:0 0 35px !important; padding:0 !important;
+  background:transparent !important; border:0 !important;
+}
+body > footer .footer-grid > div { display:block !important; min-width:0 !important; }
+body > footer .footer-grid h3 { color:#FFFFFF !important; margin:0 0 10px !important; }
+body > footer .footer-grid h3 span { color:#F59E0B !important; }
+body > footer .footer-grid h4 { color:#FFFFFF !important; margin:0 0 12px !important; }
+body > footer .footer-grid p { color:#CBD5E1 !important; margin:0 0 0.6em !important; line-height:1.6 !important; }
+body > footer .footer-bottom {
+  display:block !important; text-align:center !important; margin:0 !important; padding:25px 0 0 !important;
+  border-top:1px solid #1E293B !important; font-size:0.85rem !important; color:#CBD5E1 !important;
+}
+@media (max-width:768px) {
+  body > header.site-header > .container.nav-wrapper { height:75px !important; min-height:75px !important; }
+  body > header.site-header .nav-links { display:none !important; }
+  body > footer .footer-grid { grid-template-columns:1fr !important; gap:24px !important; }
+}
+</style>
+<style id="asuransi-rekanan-footer-left-fix">
+/* Khusus footer Asuransi Rekanan: tiga kolom tetap, seluruh isi rata kiri. */
+body > footer .footer-grid {
+  display: grid !important;
+  grid-template-columns: 1.5fr 1fr 1fr !important;
+  gap: 30px !important;
+  text-align: left !important;
+}
+body > footer .footer-grid > div,
+body > footer .footer-grid h3,
+body > footer .footer-grid h4,
+body > footer .footer-grid p {
+  text-align: left !important;
+}
+@media (max-width: 768px) {
+  body > footer .footer-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+</style>
+
+
+<style id="mobile-navigation-fix">
+/* Responsive navigation shared by all pages */
+body > header.site-header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000 !important;
+  width: 100% !important;
+  overflow: visible !important;
+}
+body > header.site-header > .container.nav-wrapper {
+  position: relative !important;
+  display: flex !important;
+  width: 100% !important;
+  max-width: 1140px !important;
+  min-height: 75px !important;
+  height: 75px !important;
+  margin: 0 auto !important;
+  padding: 0 20px !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  box-sizing: border-box !important;
+}
+body > header.site-header .logo {
+  display: inline-block !important;
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+}
+body > header.site-header .nav-links {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 28px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body > header.site-header .mobile-nav-toggle {
+  display: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 42px !important;
+  height: 42px !important;
+  flex: 0 0 42px !important;
+  padding: 0 !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
+  color: #1e293b !important;
+  cursor: pointer !important;
+}
+body > header.site-header .mobile-nav-toggle .menu-icon,
+body > header.site-header .mobile-nav-toggle .menu-icon::before,
+body > header.site-header .mobile-nav-toggle .menu-icon::after {
+  display: block !important;
+  width: 20px !important;
+  height: 2px !important;
+  background: currentColor !important;
+  border-radius: 2px !important;
+  content: "" !important;
+  position: relative !important;
+}
+body > header.site-header .mobile-nav-toggle .menu-icon::before {
+  position: absolute !important;
+  top: -6px !important;
+}
+body > header.site-header .mobile-nav-toggle .menu-icon::after {
+  position: absolute !important;
+  top: 6px !important;
+}
+@media (max-width: 768px) {
+  body > header.site-header > .container.nav-wrapper {
+    padding: 0 16px !important;
+  }
+  body > header.site-header .mobile-nav-toggle {
+    display: inline-flex !important;
+  }
+  body > header.site-header .nav-links,
+  body > header.site-header .nav-links[hidden] {
+    display: none !important;
+  }
+  body > header.site-header .nav-links.is-open {
+    display: flex !important;
+    position: absolute !important;
+    top: 75px !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    margin: 0 !important;
+    padding: 8px 16px 14px !important;
+    background: #ffffff !important;
+    border-top: 1px solid #e2e8f0 !important;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.10) !important;
+    box-sizing: border-box !important;
+  }
+  body > header.site-header .nav-links.is-open a {
+    display: block !important;
+    width: 100% !important;
+    padding: 12px 4px !important;
+    color: #1e293b !important;
+    text-align: left !important;
+    text-decoration: none !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    box-sizing: border-box !important;
+  }
+  body > header.site-header .nav-links.is-open a:last-child {
+    border-bottom: 0 !important;
+  }
+  body > header.site-header .nav-links.is-open a:first-child {
+    display: none !important;
+  }
+}
+</style>
+
+<style id="amm-language-style">
+body > header.site-header .nav-links .amm-language{position:relative!important;display:block!important;flex:none!important;margin:0!important;padding:0!important;white-space:nowrap!important;text-align:left!important;}
+body > header.site-header .amm-language button{box-sizing:border-box!important;appearance:none;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;width:76px!important;height:32px!important;padding:0 7px!important;border:1px solid #e2e8f0!important;border-radius:5px!important;background:#fff!important;color:#334155!important;font:400 11px/1 Arial,sans-serif!important;cursor:pointer;}
+body > header.site-header .amm-language .amm-trigger{border-color:#cbd5e1!important;}
+body > header.site-header .amm-language .amm-trigger::after{content:'';width:5px;height:5px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-left:auto;margin-top:-3px;}
+body > header.site-header .amm-language .amm-options{position:absolute;right:0;top:calc(100% + 5px);z-index:1100;padding:4px;background:#fff;border:1px solid #e2e8f0;border-radius:7px;box-shadow:0 5px 15px #0002;}
+body > header.site-header .amm-language .amm-options[hidden]{display:none!important;}
+body > header.site-header .amm-language .amm-options button{border-color:transparent!important;width:76px!important;}
+body > header.site-header .amm-language button[aria-pressed="true"],body > header.site-header .amm-language .amm-options button:hover{background:#eff6ff!important;color:#0F4C81!important;}
+body > header.site-header .amm-language svg{width:20px!important;height:14px!important;display:block!important;border:1px solid #d1d5db!important;flex:none!important;}
+@media(min-width:769px) and (max-width:1000px){body > header.site-header .nav-links{gap:12px!important;}}
+@media(max-width:768px){body > header.site-header .nav-links .amm-language{padding:12px 5px!important;}body > header.site-header .amm-language .amm-options{position:static;width:max-content;margin-top:5px;box-shadow:none;}}
+body > header.site-header .nav-links .amm-language button,body > header.site-header .nav-links .amm-language button span{font-family:Arial,sans-serif!important;font-size:11px!important;font-weight:400!important;font-style:normal!important;line-height:1!important;letter-spacing:normal!important;text-transform:none!important;}
+</style>
+<script id="amm-theme-init">try{document.documentElement.dataset.ammTheme=localStorage.getItem('amm-theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.ammTheme='light'}</script>
+<style id="amm-theme-style">
+/* AMM theme: original light palette remains untouched. */
+body > header.site-header .amm-theme-toggle{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 32px!important;width:32px!important;height:32px!important;padding:0!important;margin:0!important;border:1px solid #cbd5e1!important;border-radius:5px!important;background:#fff!important;color:#334155!important;cursor:pointer;box-sizing:border-box!important;appearance:none;}
+body > header.site-header .amm-theme-toggle svg{display:block;width:22px;height:22px;fill:currentColor;pointer-events:none;}
+body > header.site-header .amm-theme-toggle:focus-visible{outline:2px solid #60a5fa;outline-offset:3px;}
+body > header.site-header .amm-theme-toggle .amm-sun,html[data-amm-theme=dark] body > header.site-header .amm-theme-toggle .amm-moon{display:none;}
+html[data-amm-theme=dark] body > header.site-header .amm-theme-toggle .amm-sun{display:block;}
+@media(min-width:769px) and (max-width:1100px){body > header.site-header .nav-links{gap:10px!important;}}
+@media(max-width:768px){body > header.site-header .amm-theme-toggle{align-self:flex-start!important;flex:0 0 32px!important;margin:0 5px 8px!important;}body > header.site-header .nav-links.is-open{max-height:calc(100dvh - 75px);overflow-y:auto;}}
+@media screen{
+html[data-amm-theme=dark]{color-scheme:dark;--bg:#0f172a;--card:#1e293b;--bg-light:#111c2e;--text:#e2e8f0;--text-dark:#e2e8f0;--muted:#a8b8cc;--text-muted:#a8b8cc;--border:#334155;--success-bg:#10362e;--success-border:#28634e;--warn-bg:#392a14;--warn-border:#795520;--warn-text:#fde68a;background:#0f172a;}
+html[data-amm-theme=dark] body{background:#0f172a!important;color:#e2e8f0!important;}
+html[data-amm-theme=dark] body > header.site-header,html[data-amm-theme=dark] body > header.site-header .nav-links.is-open{background:#172235!important;color:#e2e8f0!important;border-color:#334155!important;}
+html[data-amm-theme=dark] body > header.site-header .nav-links a,html[data-amm-theme=dark] body > header.site-header .nav-links.is-open a{color:#e2e8f0!important;border-color:#334155!important;}
+html[data-amm-theme=dark] body > header.site-header .logo{color:#93c5fd!important;}
+html[data-amm-theme=dark] body > header.site-header .logo span{color:#f59e0b!important;}
+html[data-amm-theme=dark] body > header.site-header :is(.mobile-nav-toggle,.amm-theme-toggle,.amm-language button,.amm-language .amm-options){background:#1e293b!important;color:#e2e8f0!important;border-color:#475569!important;}
+html[data-amm-theme=dark] body > header.site-header .amm-language .amm-options button:is(:hover,[aria-pressed=true]){background:#334b68!important;color:#bfdbfe!important;}
+html[data-amm-theme=dark] :is(.feature-box,.product-card,.testi-card,.calc-card,.card,.doc-card,.action-sidebar,.modal-box,.qna-item,.main-content>.container){background:#1e293b!important;color:#e2e8f0!important;border-color:#334155!important;box-shadow:0 4px 15px #0002;}
+html[data-amm-theme=dark] :is(.partners,.products-bg,.slider,.summary-pill,.addon-item,.icon-circle,.coverage-option){background:#182538!important;color:#e2e8f0!important;border-color:#475569!important;}
+html[data-amm-theme=dark] .coverage-option.active{background:#233d59!important;border-color:#93c5fd!important;}
+html[data-amm-theme=dark] .coverage-option.disabled{background:#243044!important;}
+html[data-amm-theme=dark] :is(.section-title h2,.product-card h3,.calc-card h3,.card-title,.coverage-option strong,.total-row,.main-content h1,.faq-content h1,.doc-card h2,.action-sidebar h3,.modal-header h3,.icon-circle){color:#93c5fd!important;border-color:#334155!important;}
+html[data-amm-theme=dark] :is(.subtitle,.partner-logos,.testi-author,.doc-list li,.action-sidebar p,.qna-item p,.qna-item ul,.qna-item h3,.addon-info strong,label,.hint,.empty-state,#noResult,.close-btn){color:#cbd5e1!important;}
+html[data-amm-theme=dark] .qna-item[open] summary{color:#93c5fd!important;border-color:#334155!important;}
+html[data-amm-theme=dark] :is(input:not([type=checkbox]):not([type=radio]),select,textarea){background:#101b2c!important;color:#e2e8f0!important;border-color:#475569!important;}
+html[data-amm-theme=dark] :is(input,textarea)::placeholder{color:#94a3b8!important;opacity:1;}
+html[data-amm-theme=dark] :is(.breakdown-table td,.modal-header){border-color:#475569!important;}
+html[data-amm-theme=dark] .price-highlight{background:#10362e!important;border-color:#28634e!important;}
+html[data-amm-theme=dark] .price-highlight :is(.label,.amount,.sub){color:#a7f3d0!important;}
+html[data-amm-theme=dark] :is(.note-box,.alert-box,.age-alert){background:#392a14!important;color:#fde68a!important;border-color:#a16207!important;}
+html[data-amm-theme=dark] .req{color:#fca5a5!important;}
+/* Keep white logo tiles for insurer brand artwork. */
+html[data-amm-theme=dark] .slide{background:#fff!important;color:#334155!important;border-color:#475569!important;}
+html[data-amm-theme=dark] .slider::before{background:linear-gradient(to right,#182538,transparent)!important;}
+html[data-amm-theme=dark] .slider::after{background:linear-gradient(to left,#182538,transparent)!important;}
+@media(max-width:768px){html[data-amm-theme=dark] .slider::before{background:linear-gradient(to bottom,#182538,transparent)!important;}html[data-amm-theme=dark] .slider::after{background:linear-gradient(to top,#182538,transparent)!important;}}
+}
+</style>
+<style id="amm-footer-unified">
+/* Footer typography and spacing follow index.html; scoped to the footer only. */
+body > footer, body > footer * {
+  box-sizing:border-box !important;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif !important;
+  font-style:normal !important; letter-spacing:normal !important;
+  line-height:1.6 !important;
+}
+body > footer {
+  display:block !important; width:100% !important; margin:0 !important;
+  padding:50px 0 30px !important; background:#0F172A !important;
+  color:#CBD5E1 !important; text-align:left !important;
+  font-size:16px !important; font-weight:400 !important; border:0 !important; box-shadow:none !important;
+}
+body > footer > .container {
+  display:block !important; width:100% !important; max-width:1140px !important;
+  margin:0 auto !important; padding:0 20px !important; background:transparent !important;
+  border:0 !important; border-radius:0 !important; box-shadow:none !important; text-align:left !important;
+}
+body > footer .footer-grid {
+  display:grid !important; grid-template-columns:1.5fr 1fr 1fr !important;
+  gap:30px !important; margin:0 0 35px !important; padding:0 !important; text-align:left !important;
+}
+body > footer .footer-grid > div {
+  min-width:0 !important; grid-column:auto !important; margin:0 !important; padding:0 !important;
+}
+body > footer .footer-grid h3 {
+  font-size:1.17rem !important; font-weight:700 !important; color:#FFFFFF !important;
+  margin:0 0 10px !important; padding:0 !important; text-align:left !important;
+}
+body > footer .footer-grid h3 span {font-size:inherit !important; font-weight:inherit !important; color:#F59E0B !important;}
+body > footer .footer-grid h4 {
+  font-size:1rem !important; font-weight:700 !important; color:#FFFFFF !important;
+  margin:0 0 12px !important; padding:0 !important; text-align:left !important;
+}
+body > footer .footer-grid p {
+  font-size:0.9rem !important; font-weight:400 !important; color:#CBD5E1 !important;
+  margin:0 !important; padding:0 !important; text-align:left !important; overflow-wrap:normal !important;
+}
+body > footer .footer-bottom {
+  display:block !important; font-size:0.85rem !important; font-weight:400 !important;
+  color:#CBD5E1 !important; text-align:center !important; margin:0 !important;
+  padding:25px 0 0 !important; border-top:1px solid #1E293B !important;
+}
+@media(max-width:768px){
+  body > footer .footer-grid {grid-template-columns:1fr !important; gap:30px !important;}
 }
 </style>
 </head>
@@ -49,8 +543,9 @@ body{display:flex;flex-direction:column;min-height:100vh}
 <div class="container nav-wrapper">
 <a class="logo" href="/">Asuransi<span>MobilMudah</span></a>
 <nav class="nav-links">
-<a href="/cek-premi" class="nav-cta">Cek Premi</a>
-<a href="/asuransi-rekanan" aria-current="page">Asuransi Rekanan</a>
+<a href="/"></a>
+<a href="/cek-premi">Cek Premi</a>
+<a href="/asuransi-rekanan">Asuransi Rekanan</a>
 <a href="/proses-klaim">Klaim</a>
 <a href="/faq">FAQ</a>
 </nav>
@@ -112,6 +607,68 @@ body{display:flex;flex-direction:column;min-height:100vh}
 </div>
 
 <!-- Floating Bubble WhatsApp & Instagram -->
+<style>
+  .hq-floating-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    z-index: 9999;
+  }
+
+  .hq-floating-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .hq-floating-btn:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  }
+
+  .hq-floating-btn svg {
+    width: 30px;
+    height: 30px;
+    fill: currentColor;
+  }
+
+  /* Warna Khas Instagram */
+  .hq-ig-btn {
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+  }
+
+  /* Warna Khas WhatsApp */
+  .hq-wa-btn {
+    background-color: #25D366;
+  }
+
+  /* Penyesuaian layar HP */
+  @media (max-width: 600px) {
+    .hq-floating-container {
+      bottom: 16px;
+      right: 16px;
+      gap: 10px;
+    }
+    .hq-floating-btn {
+      width: 48px;
+      height: 48px;
+    }
+    .hq-floating-btn svg {
+      width: 25px;
+      height: 25px;
+    }
+  }
+</style>
 <div class="hq-floating-container">
 <!-- Tombol Instagram -->
 <a aria-label="Instagram" class="hq-floating-btn hq-ig-btn" href="https://instagram.com/asuransimobilmudah" rel="noopener noreferrer" target="_blank" title="Instagram">
@@ -130,20 +687,20 @@ body{display:flex;flex-direction:column;min-height:100vh}
 <div class="container">
 <div class="footer-grid">
 <div>
-<h3>Asuransi<span>MobilMudah</span></h3>
-<p>Konsultan &amp; Agen Asuransi Kendaraan Bermotor. Melayani pembuatan polis baru, perpanjangan polis, dan konsultasi klaim. Semua asuransi yang berkerjasama dengan saya berizin dan diawasi oleh Otoritas Jasa Keuangan (OJK).</p>
+<h3 style="color: var(--white); margin-bottom: 10px;">Asuransi<span style="color: var(--accent);">MobilMudah</span></h3>
+<p style="font-size: 0.9rem;">Konsultan &amp; Agen Asuransi Kendaraan Bermotor. Melayani pembuatan polis baru, perpanjangan polis, dan konsultasi klaim. Semua asuransi yang berkerjasama dengan saya berizin dan diawasi oleh Otoritas Jasa Keuangan (OJK).</p>
 </div>
 <div>
 <h4>Kontak Langsung</h4>
-<p><a href="https://wa.me/6282121647215" target="_blank" rel="noopener noreferrer">WhatsApp 0821-2164-7215</a></p>
-<p><a href="https://instagram.com/asuransimobilmudah" target="_blank" rel="noopener noreferrer">Instagram @asuransimobilmudah</a></p>
-<p>Jakarta, Bogor, Depok, Tangerang, Bekasi</p>
+<p style="font-size: 0.9rem;">WhatsApp 0821-2164-7215</p>
+<p style="font-size: 0.9rem;">Instagram @asuransimobilmudah</p>
+<p style="font-size: 0.9rem;">Jakarta, Bogor, Depok, Tangerang, Bekasi</p>
 </div>
 <div>
 <h4>Jam Layanan</h4>
-<p>Senin - Jumat: 09.00 - 16.00 WIB</p>
-<p>Sabtu: 09.00 - 14.00 WIB</p>
-<p>Bantuan Darurat Klaim: 24 Jam</p>
+<p style="font-size: 0.9rem;">Senin - Jumat: 09.00 - 16.00 WIB</p>
+<p style="font-size: 0.9rem;">Sabtu: 09.00 - 14.00 WIB</p>
+<p style="font-size: 0.9rem;">Bantuan Darurat Klaim: 24 Jam</p>
 </div>
 </div>
 <div class="footer-bottom">
