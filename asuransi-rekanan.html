@@ -538,6 +538,24 @@ body > footer .footer-bottom {
   body > footer .footer-grid {grid-template-columns:1fr !important; gap:30px !important;}
 }
 </style>
+<style id="amm-soft-ui-20261210">
+/* Visual-only override; existing layout, theme and print rules remain intact. */
+@media screen {
+html body, html body :is(h1,h2,h3,h4,h5,h6,p,a,label,button,input,select,textarea,summary,li,td,th,.card-title,.subtitle,.badge,.summary-pill) {
+  font-family: Inter, "Segoe UI", Roboto, system-ui, -apple-system, sans-serif !important;
+}
+html body :is(h1,h2,h3,h4,.card-title) { font-weight: 650 !important; }
+html body :is(.card,.feature-box,.product-card,.testi-card,.doc-card,.modal-box,.qna-item,.slide,.result-box,.action-sidebar) {
+  border-radius: 14px !important;
+  box-shadow: 0 3px 14px rgba(15,23,42,.06) !important;
+}
+html body :is(.btn-primary,.btn-outline,.btn-calc,.btn-download-pdf,.btn-wa,.btn-claim,.form-group input:not([type=checkbox]):not([type=radio]):not([type=range]),.form-group select,.form-group textarea) {
+  border-radius: 10px !important;
+}
+html body :is(.badge,.badge-ojk,.summary-pill,.tag-popular) { border-radius: 999px !important; }
+html[data-amm-theme=dark] body :is(.card,.feature-box,.product-card,.testi-card,.doc-card,.modal-box,.qna-item,.slide,.result-box,.action-sidebar) { box-shadow: 0 3px 14px rgba(0,0,0,.18) !important; }
+}
+</style>
 </head>
 <body><header class="site-header">
 <div class="container nav-wrapper">
@@ -561,6 +579,10 @@ body > footer .footer-bottom {
 <div class="slide-track">
 <!-- KELOMPOK 1: Daftar Asli -->
 <div class="slide">
+<img alt="AUS / TAP Ins" src="aus.png"/>
+<span>Asuransi Untuk Semua</span>
+</div>
+<div class="slide">
 <img alt="Harta" src="harta.png"/>
 <span>Asuransi Harta Aman Pratama</span>
 </div>
@@ -577,6 +599,10 @@ body > footer .footer-bottom {
 <span>Asuransi Multi Artha Guna</span>
 </div>
 <!-- KELOMPOK 2: Duplikat Persis (Membuat sambungan dari terakhir ke pertama mulus tanpa putus) -->
+<div class="slide">
+<img alt="AUS / TAP Ins" src="aus.png"/>
+<span>Asuransi Untuk Semua</span>
+</div>
 <div class="slide">
 <img alt="Harta" src="harta.png"/>
 <span>Asuransi Harta Aman Pratama</span>
