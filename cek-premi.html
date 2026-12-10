@@ -1410,7 +1410,7 @@ html[data-amm-theme=dark] body :is(.card,.feature-box,.product-card,.testi-card,
       }, 0);
     });
 
-    document.getElementById('btnDownloadPdf').addEventListener('click', function () {
+    document.getElementById('btnDownloadPdf').addEventListener('click', async function () {
       const btn = this;
       if (!lastPremiumDetails) {
         alert(window.ammTranslate ? window.ammTranslate('Silakan hitung estimasi premi terlebih dahulu sebelum mengunduh rincian PDF.') : 'Silakan hitung estimasi premi terlebih dahulu sebelum mengunduh rincian PDF.');
@@ -1421,20 +1421,55 @@ html[data-amm-theme=dark] body :is(.card,.feature-box,.product-card,.testi-card,
         return;
       }
       btn.disabled = true;
-      btn.textContent = 'Menyiapkan PDF...';
+      btn.textContent = window.ammTranslate?.('Menyiapkan PDF...') || 'Menyiapkan PDF...';
       try {
-        const d = lastPremiumDetails;
+        const lang = document.documentElement.lang.startsWith('zh') ? 'zh' : document.documentElement.lang === 'en' ? 'en' : 'id';
+        const labels = {"DATA PEMOHON": ["APPLICANT DETAILS", "申请人资料"], "Nama Lengkap": ["Full Name", "姓名"], "Nomor HP / WhatsApp": ["Phone / WhatsApp", "手机 / WhatsApp"], "DATA KENDARAAN": ["VEHICLE DETAILS", "车辆资料"], "Merek / Tipe / Tahun": ["Make / Model / Year", "品牌 / 型号 / 年份"], "Usia Kendaraan": ["Vehicle Age", "车龄"], "Kategori OJK": ["OJK Category", "OJK 类别"], "Wilayah & Jenis Perlindungan": ["Region & Coverage Type", "地区及保障类型"], "Nilai Pertanggungan": ["Sum Insured", "保险金额"], "RINCIAN ESTIMASI PREMI": ["ESTIMATED PREMIUM DETAILS", "预估保费明细"], "Premi Pokok": ["Base Premium", "基本保费"], "Loading Rate Usia": ["Age Loading", "车龄附加费"], "Perluasan Banjir & Angin Topan": ["Flood & Storm Extension", "洪水及风暴附加险"], "Perluasan Gempa Bumi & Tsunami": ["Earthquake & Tsunami Extension", "地震及海啸附加险"], "Perluasan Huru-hara / SRCC": ["Riot / SRCC Extension", "暴乱 / SRCC 附加险"], "Perluasan Terorisme & Sabotase": ["Terrorism & Sabotage Extension", "恐怖主义及破坏附加险"], "Bengkel Resmi (Authorized)": ["Authorized Workshop", "授权维修厂"], "TJH Pihak Ketiga": ["Third-party Liability", "第三者责任险"], "TOTAL ESTIMASI PREMI": ["TOTAL ESTIMATED PREMIUM", "预估保费总额"], "Catatan: Estimasi ini merupakan simulasi awal dan bukan polis atau penawaran resmi. Ketentuan akhir mengikuti perusahaan asuransi. Harga masih belum termasuk biaya administrasi dan meterai.": ["Note: This preliminary estimate is not a policy or official quotation. Final terms are subject to the insurer. Administrative and stamp duty fees are excluded.", "备注：本预估仅供初步参考，并非保单或正式报价。最终条款以保险公司为准。费用不含行政费及印花税。"], "Hormat kami,": ["Kind regards,", "谨致问候，"], "AsuransiMobilMudah | Konsultan & Agen Asuransi Kendaraan Bermotor": ["AsuransiMobilMudah | Motor Insurance Consultant & Agent", "AsuransiMobilMudah | 机动车保险顾问及代理"], "Jakarta, Bogor, Depok, Tangerang, Bekasi | Senin-Jumat 09.00-16.00 WIB | Sabtu 09.00-14.00 WIB": ["Jakarta, Bogor, Depok, Tangerang, Bekasi | Mon-Fri 09.00-16.00 WIB | Sat 09.00-14.00 WIB", "Jakarta, Bogor, Depok, Tangerang, Bekasi | 周一至周五 09.00-16.00 WIB | 周六 09.00-14.00 WIB"], "© 2026 Asuransi Mobil Mudah. Seluruh Hak Cipta Dilindungi.": ["© 2026 Asuransi Mobil Mudah. All rights reserved.", "© 2026 Asuransi Mobil Mudah. 版权所有。"]};
+        const tr = k => lang === 'id' ? k : (labels[k]?.[lang === 'en' ? 0 : 1] || k);
+        const d = {...lastPremiumDetails};
+        const en = lang === 'en';
+        if(lang !== 'id') {
+          d.usia = d.usia.replace('Baru',en?'New':'新车').replace('Tahun',en?'Years':'年');
+          d.kategori = d.kategori.replace('Kategori',en?'Category':'类别').replace('Truk & Pickup',en?'Truck & Pickup':'卡车及皮卡').replace('Bus',en?'Bus':'巴士').replace('UP',en?'Sum insured':'保险金额').replace('s.d.',en?'up to':'不超过').replace(/Juta/g,en?'million':'百万');
+          d.wilayahJenis = d.wilayahJenis.replace('Wilayah',en?'Region':'地区');
+          if(!en) d.wilayahJenis = d.wilayahJenis.replace('Total Loss Only','仅全损').replace('Comprehensive','综合险');
+          if(d.tjh && !en) d.tjh = d.tjh.replace('Limit','限额');
+        }
+        d.tanggal = new Date().toLocaleDateString(lang==='zh'?'zh-CN':en?'en-GB':'id-ID',{day:'2-digit',month:'long',year:'numeric'});
         const { jsPDF } = window.jspdf;
         const pdf = new jsPDF({orientation:'portrait', unit:'mm', format:'a4'});
         const W = pdf.internal.pageSize.getWidth();
         const L = 18, R = W - 18;
         let y = 18;
 
-        // Kop atas berupa nama AsuransiMobilMudah saja.
-        pdf.setFont('helvetica','bold'); pdf.setFontSize(18);
-        pdf.setTextColor(15,76,129);
-        pdf.text('AsuransiMobilMudah', L, y);
+        // Use the existing brand asset, preserving its aspect ratio.
+        const logo = await new Promise((resolve,reject) => {
+          const img = new Image(); img.onload=()=>resolve(img); img.onerror=reject; img.src='ammlogo.png';
+        });
+        const scale = Math.min(65/logo.naturalWidth, 12/logo.naturalHeight);
+        pdf.addImage(logo,'PNG',L,y-6,logo.naturalWidth*scale,logo.naturalHeight*scale);
         y += 8;
+        // jsPDF standard fonts cannot render CJK. Render Chinese text using browser fonts.
+        const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
+        const nativeText = pdf.text.bind(pdf), nativeSplit = pdf.splitTextToSize.bind(pdf);
+        const font = () => `${pdf.getFont().fontStyle==='bold'?'bold':'normal'} ${pdf.getFontSize()*4}px "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", sans-serif`;
+        const unit = 25.4/72/4;
+        if(lang==='zh') {
+          pdf.splitTextToSize = (value,width) => {
+            ctx.font=font(); const lines=[]; let line='';
+            for(const ch of String(value)){if(line && ctx.measureText(line+ch).width*unit>width){lines.push(line);line='';}line+=ch;} if(line)lines.push(line);return lines;
+          };
+          pdf.text = (value,x,yy,opts={}) => {
+            const lines=Array.isArray(value)?value:[value];
+            lines.forEach((line,i)=>{
+              ctx.font=font(); const w=Math.ceil(ctx.measureText(String(line)).width)+4, h=Math.ceil(pdf.getFontSize()*6);
+              canvas.width=w;canvas.height=h;ctx.font=font();ctx.textBaseline='alphabetic';
+              const c=pdf.getTextColor();ctx.fillStyle=c;ctx.fillText(String(line),2,pdf.getFontSize()*4);
+              const width=w*unit, height=h*unit;
+              pdf.addImage(canvas.toDataURL('image/png'),'PNG',x-(opts.align==='right'?width:opts.align==='center'?width/2:0),yy+i*pdf.getFontSize()*25.4/72*1.15-pdf.getFontSize()*25.4/72,width,height);
+            });return pdf;
+          };
+        }
         pdf.setDrawColor(15,76,129); pdf.setLineWidth(.6);
         pdf.line(L,y,R,y); y += 10;
 
@@ -1443,54 +1478,54 @@ html[data-amm-theme=dark] body :is(.card,.feature-box,.product-card,.testi-card,
           pdf.setTextColor(15,76,129); pdf.text(title,L,y); y += 6;
         };
         const row = (label,value,bold=false) => {
-          const lines = pdf.splitTextToSize(String(value || '-'), 88);
           pdf.setFont('helvetica',bold?'bold':'normal'); pdf.setFontSize(9.5);
+          const lines = pdf.splitTextToSize(String(value || '-'), 88);
           pdf.setTextColor(35,45,58); pdf.text(label,L,y);
           pdf.text(lines,R,y,{align:'right'});
           y += Math.max(6,lines.length*4.5);
         };
-        section('DATA PEMOHON');
-        row('Nama Lengkap',d.nama); row('Nomor HP / WhatsApp',d.hp);
+        section(tr("DATA PEMOHON"));
+        row(tr("Nama Lengkap"),d.nama); row(tr("Nomor HP / WhatsApp"),d.hp);
         y += 2;
-        section('DATA KENDARAAN');
-        row('Merek / Tipe / Tahun',d.kendaraan); row('Usia Kendaraan',d.usia);
-        row('Kategori OJK',d.kategori); row('Wilayah & Jenis Perlindungan',d.wilayahJenis);
-        row('Nilai Pertanggungan',d.up);
+        section(tr("DATA KENDARAAN"));
+        row(tr("Merek / Tipe / Tahun"),d.kendaraan); row(tr("Usia Kendaraan"),d.usia);
+        row(tr("Kategori OJK"),d.kategori); row(tr("Wilayah & Jenis Perlindungan"),d.wilayahJenis);
+        row(tr("Nilai Pertanggungan"),d.up);
         y += 2;
-        section('RINCIAN ESTIMASI PREMI');
-        row('Premi Pokok ('+d.ratePokok+')',d.premiPokok);
-        if(d.loading) row('Loading Rate Usia',d.loading);
-        if(d.banjir) row('Perluasan Banjir & Angin Topan',d.banjir);
-        if(d.gempa) row('Perluasan Gempa Bumi & Tsunami',d.gempa);
-        if(d.srcc) row('Perluasan Huru-hara / SRCC',d.srcc);
-        if(d.terorisme) row('Perluasan Terorisme & Sabotase',d.terorisme);
-        if(d.bengkel) row('Bengkel Resmi (Authorized)',d.bengkel);
-        if(d.tjh) row('TJH Pihak Ketiga',d.tjh);
+        section(tr("RINCIAN ESTIMASI PREMI"));
+        row(tr('Premi Pokok')+' ('+d.ratePokok+')',d.premiPokok);
+        if(d.loading) row(tr("Loading Rate Usia"),d.loading);
+        if(d.banjir) row(tr("Perluasan Banjir & Angin Topan"),d.banjir);
+        if(d.gempa) row(tr("Perluasan Gempa Bumi & Tsunami"),d.gempa);
+        if(d.srcc) row(tr("Perluasan Huru-hara / SRCC"),d.srcc);
+        if(d.terorisme) row(tr("Perluasan Terorisme & Sabotase"),d.terorisme);
+        if(d.bengkel) row(tr("Bengkel Resmi (Authorized)"),d.bengkel);
+        if(d.tjh) row(tr("TJH Pihak Ketiga"),d.tjh);
         y += 1;
         pdf.setDrawColor(160,174,192); pdf.setLineWidth(.4); pdf.line(L,y,R,y); y += 7;
         pdf.setFont('helvetica','bold'); pdf.setFontSize(11); pdf.setTextColor(15,76,129);
-        pdf.text('TOTAL ESTIMASI PREMI',L,y);
+        pdf.text(tr("TOTAL ESTIMASI PREMI"),L,y);
         pdf.text(d.total,R,y,{align:'right'}); y += 9;
 
         pdf.setFont('helvetica','normal'); pdf.setFontSize(8); pdf.setTextColor(100,116,139);
-        const note = 'Catatan: Estimasi ini merupakan simulasi awal dan bukan polis atau penawaran resmi. Ketentuan akhir mengikuti perusahaan asuransi. Harga masih belum termasuk biaya administrasi dan meterai.';
+        const note = tr("Catatan: Estimasi ini merupakan simulasi awal dan bukan polis atau penawaran resmi. Ketentuan akhir mengikuti perusahaan asuransi. Harga masih belum termasuk biaya administrasi dan meterai.");
         const noteLines = pdf.splitTextToSize(note,R-L);
         pdf.text(noteLines,L,y); y += noteLines.length*4 + 12;
 
         // Tanggal dibuat dan bagian tanda tangan.
         pdf.setFont('helvetica','normal'); pdf.setFontSize(9.5); pdf.setTextColor(35,45,58);
         pdf.text('Jakarta, ' + d.tanggal,R,y,{align:'right'}); y += 7;
-        pdf.text('Hormat kami,',R,y,{align:'right'}); y += 18;
+        pdf.text(tr("Hormat kami,"),R,y,{align:'right'}); y += 18;
         pdf.setFont('helvetica','bold'); pdf.text('Asuransi Mobil Mudah',R,y,{align:'right'});
 
         // Footer mengikuti informasi footer halaman, tanpa background warna.
         const FY = 276;
         pdf.setDrawColor(210,218,228); pdf.setLineWidth(.25); pdf.line(L,FY-5,R,FY-5);
         pdf.setFont('helvetica','normal'); pdf.setFontSize(7.2); pdf.setTextColor(100,116,139);
-        pdf.text('AsuransiMobilMudah | Konsultan & Agen Asuransi Kendaraan Bermotor',W/2,FY,{align:'center'});
+        pdf.text(tr("AsuransiMobilMudah | Konsultan & Agen Asuransi Kendaraan Bermotor"),W/2,FY,{align:'center'});
         pdf.text('WhatsApp 0821-2164-7215 | Instagram @asuransimobilmudah',W/2,FY+4,{align:'center'});
-        pdf.text('Jakarta, Bogor, Depok, Tangerang, Bekasi | Senin-Jumat 09.00-16.00 WIB | Sabtu 09.00-14.00 WIB',W/2,FY+8,{align:'center'});
-        pdf.text('© 2026 Asuransi Mobil Mudah. Seluruh Hak Cipta Dilindungi.',W/2,FY+12,{align:'center'});
+        pdf.text(tr("Jakarta, Bogor, Depok, Tangerang, Bekasi | Senin-Jumat 09.00-16.00 WIB | Sabtu 09.00-14.00 WIB"),W/2,FY+8,{align:'center'});
+        pdf.text(tr("© 2026 Asuransi Mobil Mudah. Seluruh Hak Cipta Dilindungi."),W/2,FY+12,{align:'center'});
         const filename = 'Rincian_Estimasi_Premi_' + (d.nama || 'Pemohon').replace(/[^a-z0-9_-]/gi,'_') + '.pdf';
         pdf.save(filename);
       } catch(err) {
@@ -1499,6 +1534,7 @@ html[data-amm-theme=dark] body :is(.card,.feature-box,.product-card,.testi-card,
       } finally {
         btn.disabled = false;
         btn.textContent = 'Unduh Rincian Estimasi Premi';
+        window.ammRefreshLanguage?.();
       }
     });
 
