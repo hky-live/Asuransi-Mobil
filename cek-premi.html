@@ -1334,50 +1334,56 @@ html[data-amm-theme=dark] body :is(.card,.feature-box,.product-card,.testi-card,
       document.getElementById('resNote').innerHTML = noteHtml;
 
       // Build WhatsApp Message
+      const buildWaUrl = () => {
+      const lang = document.documentElement.lang;
+      const tr = (id,en,zh) => lang.startsWith("zh") ? zh : lang === "en" ? en : id;
       let extList = [];
-      if (useBanjir) extList.push(`- Banjir & Angin Topan (0,100%): ${formatRp(premiBanjir)}`);
-      if (useGempa) extList.push(`- Gempa Bumi & Tsunami (0,100%): ${formatRp(premiGempa)}`);
+      if (useBanjir) extList.push(`- ${tr("Banjir & Angin Topan","Flood & Storm","洪水及风暴")} (0,100%): ${formatRp(premiBanjir)}`);
+      if (useGempa) extList.push(`- ${tr("Gempa Bumi & Tsunami","Earthquake & Tsunami","地震及海啸")} (0,100%): ${formatRp(premiGempa)}`);
       if (useSrcc) extList.push(`- SRCC (${isTlo ? '0,035%' : '0,05%'}): ${formatRp(premiSrcc)}`);
-      if (useTs) extList.push(`- Terorisme & Sabotase (${isTlo ? '0,035%' : '0,05%'}): ${formatRp(premiTs)}`);
-      if (useBr) extList.push(`- Bengkel Resmi (Authorized) (0,10%): ${formatRp(premiBr)}`);
-      if (tjhLimit > 0) extList.push(`- TJH Pihak Ketiga (Limit ${formatRp(tjhLimit)}): ${formatRp(premiTjh)}`);
+      if (useTs) extList.push(`- ${tr("Terorisme & Sabotase","Terrorism & Sabotage","恐怖主义及破坏活动")} (${isTlo ? '0,035%' : '0,05%'}): ${formatRp(premiTs)}`);
+      if (useBr) extList.push(`- ${tr("Bengkel Resmi (Authorized)","Authorized Workshop","授权维修厂")} (0,10%): ${formatRp(premiBr)}`);
+      if (tjhLimit > 0) extList.push(`- ${tr("TJH Pihak Ketiga (Limit","Third-party Liability (Limit","第三方责任（限额")} ${formatRp(tjhLimit)}): ${formatRp(premiTjh)}`);
 
       const waLines = [
-        `Halo Admin, saya ingin mengajukan penawaran Asuransi Kendaraan dengan rincian simulasi berikut:`,
+        `${tr("Halo Admin, saya ingin mengajukan penawaran Asuransi Kendaraan dengan rincian simulasi berikut:","Hello, I would like a motor insurance quotation based on the following estimate:","您好，我希望根据以下估算申请汽车保险报价：")}`,
         ``,
-        `*DATA PEMOHON*`,
-        `• Nama: ${namaPemohon}`,
-        `• No. HP/WA: ${noHp}`,
+        `*${tr("DATA PEMOHON","APPLICANT DETAILS","申请人资料")}*`,
+        `• ${tr("Nama:","Name:","姓名：")} ${namaPemohon}`,
+        `• ${tr("No. HP/WA:","Mobile/WA:","手机/WhatsApp：")} ${noHp}`,
         ``,
-        `*DATA KENDARAAN*`,
-        `• Kategori OJK: ${baseInfo.kategori}`,
-        `• Merek/Tipe: ${merkMobil}`,
-        `• Tahun Pembuatan: ${tahun} (Usia ${age} tahun)`,
-        `• Wilayah: ${wilayahLabel}`,
-        `• Harga Pertanggungan: ${formatRp(up)}`,
-        `• Perlindungan: ${jenisLabel}`,
+        `*${tr("DATA KENDARAAN","VEHICLE DETAILS","车辆资料")}*`,
+        `• ${tr("Kategori OJK:","OJK Category:","OJK 类别：")} ${baseInfo.kategori.replace("Kategori",tr("Kategori","Category","类别")).replace("Truk & Pickup",tr("Truk & Pickup","Truck & Pickup","卡车及皮卡")).replace("Bus",tr("Bus","Bus","巴士"))}`,
+        `• ${tr("Merek/Tipe:","Make/Model:","品牌/型号：")} ${merkMobil}`,
+        `• ${tr("Tahun Pembuatan:","Manufacture Year:","生产年份：")} ${tahun} (${tr("Usia","Age","车龄")} ${age}${tr(" tahun)"," years)"," 年)")}`,
+        `• ${tr("Wilayah:","Region:","地区：")} ${wilayahLabel.replace("Wilayah",tr("Wilayah","Region","地区"))}`,
+        `• ${tr("Harga Pertanggungan:","Sum Insured:","保险金额：")} ${formatRp(up)}`,
+        `• ${tr("Perlindungan:","Coverage:","保障类型：")} ${isTlo ? tr(jenisLabel,jenisLabel,"全损险 (TLO)") : tr(jenisLabel,jenisLabel,"综合险")}`,
         ``,
-        `*RINCIAN ESTIMASI PREMI*`,
-        `• Premi Pokok (${formatPct(rateLow)} - ${formatPct(rateHigh)}): ${baseRangeText}`
+        `*${tr("RINCIAN ESTIMASI PREMI","ESTIMATED PREMIUM DETAILS","预估保费明细")}*`,
+        `• ${tr("Premi Pokok","Base Premium","基本保费")} (${formatPct(rateLow)} - ${formatPct(rateHigh)}): ${baseRangeText}`
       ];
 
       if (loadingFactor > 0) {
-        waLines.push(`• Loading Rate Usia (+${loadingPctDisplay}%): ${formatRp(loadingLow)} - ${formatRp(loadingHigh)}`);
+        waLines.push(`• ${tr("Loading Rate Usia","Age Loading","车龄附加费")} (+${loadingPctDisplay}%): ${formatRp(loadingLow)} - ${formatRp(loadingHigh)}`);
       }
       if (extList.length > 0) {
-        waLines.push(`• Perluasan Jaminan:`);
+        waLines.push(`• ${tr("Perluasan Jaminan:","Additional Coverage:","附加保障：")}`);
         waLines.push(...extList);
       } else {
-        waLines.push(`• Perluasan Jaminan: Tidak ada`);
+        waLines.push(`• ${tr("Perluasan Jaminan:","Additional Coverage:","附加保障：")} ${tr("Tidak ada","None","无")}`);
       }
 
       waLines.push(``);
-      waLines.push(`*Total Estimasi Premi: ${rangeText}*`);
-      waLines.push(`Harga masih belum termasuk biaya administrasi dan meterai.`);
-      waLines.push(`Mohon dibantu untuk proses penawaran resminya. Terima kasih.`);
+      waLines.push(`*${tr("Total Estimasi Premi:","Total Estimated Premium:","预估总保费：")} ${rangeText}*`);
+      waLines.push(`${tr("Harga masih belum termasuk biaya administrasi dan meterai.","Administrative fees and stamp duty are excluded.","以上金额不含行政费用及印花税。")}`);
+      waLines.push(`${tr("Mohon dibantu untuk proses penawaran resminya. Terima kasih.","Please assist with the official quotation. Thank you.","请协助提供正式报价，谢谢。")}`);
 
-      const waUrl = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(waLines.join('\n'))}`;
-      document.getElementById('btnWa').href = waUrl;
+      return `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(waLines.join('\n'))}`;
+      };
+      const waButton = document.getElementById("btnWa");
+      waButton.href = buildWaUrl();
+      waButton.onclick = () => { waButton.href = buildWaUrl(); };
 
       // Show Result
       document.getElementById('emptyState').style.display = 'none';
