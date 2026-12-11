@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "slug": "pentingnya-asuransi-mobil",
+    "category": "Dasar Asuransi",
+    "date": "2026-12-11",
+    "cover": "",
+    "versions": {
+      "id": {
+        "title": "Pentingnya Asuransi Mobil: Melindungi Kendaraan dan Stabilitas Keuangan Anda",
+        "description": "Ketahui pentingnya asuransi mobil, manfaat Comprehensive dan TLO, serta cara melindungi kendaraan dan stabilitas keuangan Anda."
+      },
+      "en": {
+        "title": "The Importance of Car Insurance: Protecting Your Vehicle and Financial Stability",
+        "description": "Discover the importance of car insurance, the benefits of Comprehensive and TLO coverage, and how to protect your vehicle and financial stability."
+      },
+      "zh": {
+        "title": "汽车保险的重要性：保障您的爱车与财务稳定",
+        "description": "了解汽车保险的重要性、综合汽车保险与全损保险的优势，以及如何保障您的爱车和个人财务稳定。"
+      }
+    }
+  }
+]
