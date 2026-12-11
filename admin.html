@@ -802,7 +802,6 @@ html[data-amm-theme=dark] #ammLegalDialog{background:#1e293b;color:#e2e8f0;borde
 <option value="AUS">Asuransi Untuk Semua</option>
 <option value="FPG">Asuransi FPG Indonesia</option>
 <option value="MAG">Asuransi Multi Artha Guna</option>
-<option value="MALACCA">Malacca Trust Wuwungan Insurance</option>
 </select>
 <div class="hint">Pilih perusahaan asuransi rekanan.</div>
 </div>
@@ -1088,8 +1087,7 @@ function adminPdfLanguage(pdf, lang) {
         HARTA: 'harta.png',
         AUS: 'aus.png',
         FPG: 'fpg.png',
-        MAG: 'MAG.png',
-        MALACCA: 'malacca.png'
+        MAG: 'MAG.png'
       }
     };
 
@@ -1678,25 +1676,41 @@ function adminPdfLanguage(pdf, lang) {
         pdf.text(d.total, R, y, {align: 'right'});
         y += 9;
         pdf.setFont('helvetica','normal'); pdf.setFontSize(8); pdf.setTextColor(100,116,139);
-        const note = 'Catatan: Hitungan ini merupakan penawaran awal dan bukan polis atau penawaran pihak asuransi resmi. Harga masih belum termasuk biaya administrasi dan bea materai final dan biaya metode pembayaran. Ketentuan akhir mengikuti perusahaan asuransi.Catatan Ketentuan OJK: Risiko Sendiri (Deductible) standar kendaraan roda 4 minimum Rp 300.000/kejadian. Untuk risiko Banjir/Angin Topan & Gempa Bumi/Tsunami berlaku risiko sendiri 10% dari klaim disetujui (minimum Rp 500.000/kejadian).';
-        const noteLines = pdf.splitTextToSize(note,R-L);
-        pdf.text(noteLines,L,y); y += noteLines.length*4 + 12;
-
-        // Tanggal dibuat dan bagian tanda tangan.
-        if (d.gatewayVA && y + 25 > 267) { pdf.addPage(); y = 18; }
+        const notes = {"id": ["Catatan: Hitungan ini merupakan penawaran awal dan bukan polis atau penawaran pihak asuransi resmi. Harga masih belum termasuk biaya administrasi dan bea materai final dan biaya metode pembayaran. Ketentuan akhir mengikuti perusahaan asuransi.", "Catatan Ketentuan OJK: Risiko Sendiri (Deductible) standar kendaraan roda 4 minimum Rp 300.000/kejadian. Untuk risiko Banjir/Angin Topan & Gempa Bumi/Tsunami berlaku risiko sendiri 10% dari klaim disetujui (minimum Rp 500.000/kejadian)."], "en": ["Note: This calculation is a preliminary quotation and is not an insurance policy or an official insurer quotation. Prices exclude final administration fees, stamp duty and payment method fees. Final terms are subject to the insurer.", "OJK Terms Note: The standard deductible for four-wheel vehicles is at least Rp 300,000 per incident. For Flood/Storm & Earthquake/Tsunami risks, the deductible is 10% of the approved claim (minimum Rp 500,000 per incident)."], "zh": ["备注：本计算仅为初步报价，并非保险单或保险公司的正式报价。价格尚不包含最终行政手续费、印花税及支付方式手续费。最终条款以保险公司为准。", "OJK 条款备注：四轮车辆的标准免赔额为每次事故至少 Rp 300,000。洪水／风暴及地震／海啸风险的免赔额为获批理赔金额的 10%（每次事故最低 Rp 500,000）。"]}[lang];
+        const footerLines = {"id": ["AsuransiMobilMudah | Konsultan & Agen Asuransi Kendaraan Bermotor", "Cek Nilai Premi langsung di asuransimobilmudah.biz.id", "WhatsApp 0821-2164-7215 | Instagram @asuransimobilmudah", "Jakarta, Bogor, Depok, Tangerang, Bekasi | Senin-Jumat 09.00-16.00 WIB | Sabtu 09.00-14.00 WIB", "© 2026 Asuransi Mobil Mudah. Seluruh Hak Cipta Dilindungi"], "en": ["AsuransiMobilMudah | Motor Insurance Consultant & Agent", "Check your premium directly at asuransimobilmudah.biz.id", "WhatsApp 0821-2164-7215 | Instagram @asuransimobilmudah", "Jakarta, Bogor, Depok, Tangerang, Bekasi | Mon-Fri 09.00-16.00 WIB | Sat 09.00-14.00 WIB", "© 2026 Asuransi Mobil Mudah. All Rights Reserved"], "zh": ["AsuransiMobilMudah | 机动车保险顾问及代理", "直接在 asuransimobilmudah.biz.id 查询保费", "WhatsApp 0821-2164-7215 | Instagram @asuransimobilmudah", "雅加达、茂物、德波、丹格朗、勿加泗 | 周一至周五 09.00-16.00 WIB | 周六 09.00-14.00 WIB", "© 2026 Asuransi Mobil Mudah。保留所有权利"]}[lang];
+        const FY = 272;
+        // Measure and justify each paragraph; last line remains left aligned.
+        const noteCanvas = document.createElement('canvas');
+        const nc = noteCanvas.getContext('2d');
+        const scale = 25.4 / 72 / 4;
+        nc.font = '32px "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", sans-serif';
+        const measure = t => lang==='zh' ? nc.measureText(t).width*scale : pdf.getTextWidth(t);
+        const wrapped = notes.map(t => pdf.splitTextToSize(t,R-L));
+        function drawFooter(){
+          pdf.setDrawColor(210,218,228); pdf.setLineWidth(.25); pdf.line(L,FY-5,R,FY-5);
+          pdf.setFont('helvetica','normal'); pdf.setFontSize(7.2); pdf.setTextColor(100,116,139);
+          footerLines.forEach((line,i)=>pdf.text([line],W/2,FY+i*4,{align:'center'}));
+        }
+        function nextPage(){drawFooter();pdf.addPage();y=18;pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.setTextColor(100,116,139);}
+        if(y + wrapped.reduce((n,lines)=>n+lines.length*4+2,0) + 35 > FY-8) nextPage();
+        wrapped.forEach(lines=>{
+          lines.forEach((line,i)=>{
+            const tokens=lang==='zh'?Array.from(line):line.split(/\s+/);
+            if(i===lines.length-1 || tokens.length<2){pdf.text([line],L,y);}
+            else if(lang!=='zh'){const gap=(R-L-tokens.reduce((n,t)=>n+measure(t),0))/(tokens.length-1); let x=L; tokens.forEach(t=>{pdf.text([t],x,y);x+=measure(t)+gap;});
+            } else {
+              const extra=(R-L-measure(line))/(tokens.length-1);
+              let x=L;tokens.forEach(t=>{pdf.text([t],x,y);x+=measure(t)+extra;});
+            }
+            y+=4;
+          });y+=2;
+        });
+        y+=6;
         pdf.setFont('helvetica','normal'); pdf.setFontSize(9.5); pdf.setTextColor(35,45,58);
         pdf.text('Jakarta, ' + d.tanggal,R,y,{align:'right'}); y += 7;
         pdf.text('Hormat kami,',R,y,{align:'right'}); y += 18;
         pdf.setFont('helvetica','bold'); pdf.text('Asuransi Mobil Mudah',R,y,{align:'right'});
-
-        // Footer mengikuti informasi footer halaman, tanpa background warna.
-        const FY = 276;
-        pdf.setDrawColor(210,218,228); pdf.setLineWidth(.25); pdf.line(L,FY-5,R,FY-5);
-        pdf.setFont('helvetica','normal'); pdf.setFontSize(7.2); pdf.setTextColor(100,116,139);
-        pdf.text('AsuransiMobilMudah | Konsultan & Agen Asuransi Kendaraan Bermotor',W/2,FY,{align:'center'});
-        pdf.text('WhatsApp 0821-2164-7215 | Instagram @asuransimobilmudah',W/2,FY+4,{align:'center'});
-        pdf.text('Jakarta, Bogor, Depok, Tangerang, Bekasi | Senin-Jumat 09.00-16.00 WIB | Sabtu 09.00-14.00 WIB',W/2,FY+8,{align:'center'});
-        pdf.text('© 2026 Asuransi Mobil Mudah. Seluruh Hak Cipta Dilindungi.',W/2,FY+12,{align:'center'});
+        drawFooter();
         const filename = (lang==='en'?'Premium_Quotation_':lang==='zh'?'保费报价_':'Rincian_Estimasi_Premi_') + (d.nama || 'Pemohon').replace(/[^a-z0-9_-]/gi,'_') + '.pdf';
         pdf.save(filename);
       } catch(err) {
