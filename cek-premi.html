@@ -1439,13 +1439,18 @@ html[data-amm-theme=dark] #ammLegalDialog{background:#1e293b;color:#e2e8f0;borde
           wilayahJenis: val('resJenis'), up: val('resUp'),
           total: val('resTotalBottom'), premiPokok: val('resPremiPokok'),
           ratePokok: val('resBaseRate'),
-          loading: document.getElementById('rowLoading').style.display !== 'none' ? val('resLoadingVal') + ' (+' + val('resLoadingPct') + ')' : null,
+          loading: document.getElementById('rowLoading').style.display !== 'none' ? val('resLoadingVal') : null,
+          loadingDetail: val('resLoadingPct'),
           banjir: document.getElementById('rowBanjir').style.display !== 'none' ? val('resBanjir') : null,
           gempa: document.getElementById('rowGempa').style.display !== 'none' ? val('resGempa') : null,
-          srcc: document.getElementById('rowSrcc').style.display !== 'none' ? val('resSrcc') + ' (' + val('resSrccPct') + ')' : null,
-          terorisme: document.getElementById('rowTs').style.display !== 'none' ? val('resTs') + ' (' + val('resTsPct') + ')' : null,
-          bengkel: document.getElementById('rowBr').style.display !== 'none' ? val('resBr') + ' (' + val('resBrPct') + ')' : null,
-          tjh: document.getElementById('rowTjh').style.display !== 'none' ? val('resTjh') + ' (Limit ' + val('resTjhLimit') + ')' : null,
+          srcc: document.getElementById('rowSrcc').style.display !== 'none' ? val('resSrcc') : null,
+          srccDetail: val('resSrccPct'),
+          terorisme: document.getElementById('rowTs').style.display !== 'none' ? val('resTs') : null,
+          terorismeDetail: val('resTsPct'),
+          bengkel: document.getElementById('rowBr').style.display !== 'none' ? val('resBr') : null,
+          bengkelDetail: val('resBrPct'),
+          tjh: document.getElementById('rowTjh').style.display !== 'none' ? val('resTjh') : null,
+          tjhDetail: val('resTjhLimit'),
           tanggal: new Date().toLocaleDateString('id-ID', {day:'2-digit', month:'long', year:'numeric'})
         };
       }, 0);
@@ -1474,7 +1479,6 @@ html[data-amm-theme=dark] #ammLegalDialog{background:#1e293b;color:#e2e8f0;borde
           d.kategori = d.kategori.replace('Kategori',en?'Category':'类别').replace('Truk & Pickup',en?'Truck & Pickup':'卡车及皮卡').replace('Bus',en?'Bus':'巴士').replace('UP',en?'Sum insured':'保险金额').replace('s.d.',en?'up to':'不超过').replace(/Juta/g,en?'million':'百万');
           d.wilayahJenis = d.wilayahJenis.replace('Wilayah',en?'Region':'地区');
           if(!en) d.wilayahJenis = d.wilayahJenis.replace('Total Loss Only','仅全损').replace('Comprehensive','综合险');
-          if(d.tjh && !en) d.tjh = d.tjh.replace('Limit','限额');
         }
         d.tanggal = new Date().toLocaleDateString(lang==='zh'?'zh-CN':en?'en-GB':'id-ID',{day:'2-digit',month:'long',year:'numeric'});
         const { jsPDF } = window.jspdf;
@@ -1518,12 +1522,13 @@ html[data-amm-theme=dark] #ammLegalDialog{background:#1e293b;color:#e2e8f0;borde
           pdf.setFont('helvetica','bold'); pdf.setFontSize(11);
           pdf.setTextColor(15,76,129); pdf.text(title,L,y); y += 6;
         };
-        const row = (label,value,bold=false) => {
+        const row = (label,value,bold=false,wrapLabel=false) => {
           pdf.setFont('helvetica',bold?'bold':'normal'); pdf.setFontSize(9.5);
           const lines = pdf.splitTextToSize(String(value || '-'), 88);
-          pdf.setTextColor(35,45,58); pdf.text(label,L,y);
+          const labelLines = wrapLabel ? pdf.splitTextToSize(label, 112) : [label];
+          pdf.setTextColor(35,45,58); pdf.text(labelLines,L,y);
           pdf.text(lines,R,y,{align:'right'});
-          y += Math.max(6,lines.length*4.5);
+          y += Math.max(6,lines.length*4.5,labelLines.length*4.5);
         };
         section(tr("DATA PEMOHON"));
         row(tr("Nama Lengkap"),d.nama); row(tr("Nomor HP / WhatsApp"),d.hp);
@@ -1534,14 +1539,14 @@ html[data-amm-theme=dark] #ammLegalDialog{background:#1e293b;color:#e2e8f0;borde
         row(tr("Nilai Pertanggungan"),d.up);
         y += 2;
         section(tr("RINCIAN ESTIMASI PREMI"));
-        row(tr('Premi Pokok')+' ('+d.ratePokok+')',d.premiPokok);
-        if(d.loading) row(tr("Loading Rate Usia"),d.loading);
-        if(d.banjir) row(tr("Perluasan Banjir & Angin Topan"),d.banjir);
-        if(d.gempa) row(tr("Perluasan Gempa Bumi & Tsunami"),d.gempa);
-        if(d.srcc) row(tr("Perluasan Huru-hara / SRCC"),d.srcc);
-        if(d.terorisme) row(tr("Perluasan Terorisme & Sabotase"),d.terorisme);
-        if(d.bengkel) row(tr("Bengkel Resmi (Authorized)"),d.bengkel);
-        if(d.tjh) row(tr("TJH Pihak Ketiga"),d.tjh);
+        row(tr('Premi Pokok')+' ('+d.ratePokok+')',d.premiPokok,false,true);
+        if(d.loading) row(tr("Loading Rate Usia")+' ('+d.loadingDetail+')',d.loading,false,true);
+        if(d.banjir) row(tr("Perluasan Banjir & Angin Topan")+' ('+'0,10%'+')',d.banjir,false,true);
+        if(d.gempa) row(tr("Perluasan Gempa Bumi & Tsunami")+' ('+'0,10%'+')',d.gempa,false,true);
+        if(d.srcc) row(tr("Perluasan Huru-hara / SRCC")+' ('+d.srccDetail+')',d.srcc,false,true);
+        if(d.terorisme) row(tr("Perluasan Terorisme & Sabotase")+' ('+d.terorismeDetail+')',d.terorisme,false,true);
+        if(d.bengkel) row(tr("Bengkel Resmi (Authorized)")+' ('+d.bengkelDetail+')',d.bengkel,false,true);
+        if(d.tjh) row(tr("TJH Pihak Ketiga")+' ('+(lang==='zh'?'限额':'Limit')+' '+d.tjhDetail+')',d.tjh,false,true);
         y += 1;
         pdf.setDrawColor(160,174,192); pdf.setLineWidth(.4); pdf.line(L,y,R,y); y += 7;
         pdf.setFont('helvetica','bold'); pdf.setFontSize(11); pdf.setTextColor(15,76,129);
