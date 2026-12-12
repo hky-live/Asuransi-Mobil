@@ -762,11 +762,11 @@ html[data-amm-theme=dark] #ammLegalDialog{background:#1e293b;color:#e2e8f0;borde
 <div class="form-group">
 <label for="asuransi">Nama Perusahaan Asuransi *</label>
 <select id="asuransi" required="">
-<option value="HARTA">Asuransi Harta Aman Pratama</option>
-<option value="MPM">Asuransi Mitra Pelindung Mustika</option>
-<option value="FPG">Asuransi FPG Indonesia</option>
-<option value="MAG">Asuransi Multi Artha Guna</option>
-<option value="MALACCA">Malacca Trust Wuwungan Insurance</option>
+<option value="Asuransi Harta Aman Pratama">Asuransi Harta Aman Pratama (HARTA)</option>
+<option value="Asuransi Mitra Pelindung Mustika">Asuransi Mitra Pelindung Mustika (MPM)</option>
+<option value="Asuransi FPG Indonesia">Asuransi FPG Indonesia (FPG)</option>
+<option value="Asuransi Multi Artha Guna">Asuransi Multi Artha Guna (MAG)</option>
+<option value="Malacca Trust Wuwungan Insurance">Malacca Trust Wuwungan Insurance (MALACCA)</option>
 </select>
 </div>
 <div class="form-group">
@@ -776,12 +776,14 @@ html[data-amm-theme=dark] #ammLegalDialog{background:#1e293b;color:#e2e8f0;borde
 <div class="form-group">
 <label for="jenisKlaim">Jenis Pengajuan Klaim *</label>
 <select id="jenisKlaim" required="">
-<option value="Kerusakan Sebagian (Kecelakaan / Lecet)">Kerusakan Sebagian (Kecelakaan / Penyok / Lecet)</option>
+<option value="Kerusakan Sebagian (Kecelakaan / Penyok / Lecet)">Kerusakan Sebagian (Kecelakaan / Penyok / Lecet)</option>
 <option value="Kehilangan Sparepart Sebagian">Kehilangan Sparepart Sebagian</option>
 <option value="Kecelakaan Melibatkan Pihak Ketiga (TJH)">Kecelakaan Melibatkan Pihak Ketiga (TJH)</option>
-<option value="Kehilangan Kendaraan (TLO)">Kehilangan Kendaraan (TLO)</option>
 <option value="Bencana Alam (Banjir / Gempa)">Bencana Alam (Banjir / Gempa)</option>
 <option value="Huru Hara / Terorisme">Huru Hara / Terorisme</option>
+<option value="Kehilangan Kendaraan">Kehilangan Kendaraan</option>
+<option value="Kerusakan Parah ≥75% (TLO)">Kerusakan Parah ≥75% (TLO)</option>
+<option value="Kehilangan Kendaraan (TLO)">Kehilangan Kendaraan (TLO)</option>
 </select>
 </div>
 <div class="form-group">
@@ -857,7 +859,7 @@ html[data-amm-theme=dark] #ammLegalDialog{background:#1e293b;color:#e2e8f0;borde
       const kronologi = document.getElementById("kronologi").value;
 
       const pesan = 
-        `Halo Admin, saya ingin mengajukan *LAPORAN KLAIM ASURANSI*:
+        `Halo Kak Hendrik, saya ingin mengajukan *LAPORAN KLAIM ASURANSI*:
 
 ` +
         `• *Nama Tertanggung:* ${nama}
@@ -874,7 +876,7 @@ html[data-amm-theme=dark] #ammLegalDialog{background:#1e293b;color:#e2e8f0;borde
 ` +
         `• *Lokasi Kejadian:* ${lokKejadian}
 ` +
-        `• *Kronologi Singkat:* ${kronologi}
+        `• *Kronologi:* ${kronologi}
 
 ` +
         `Mohon dibantu untuk proses selanjutnya. Terima kasih.`;
