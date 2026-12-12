@@ -18,5 +18,25 @@
         "description": "了解汽车保险的重要性、综合汽车保险与全损保险的优势，以及如何保障您的爱车和个人财务稳定。"
       }
     }
+  },
+  {
+    "slug": "asuransi-mobil-all-risk-comprehensive",
+    "category": "Edukasi Asuransi",
+    "date": "2026-12-12",
+    "cover": "",
+    "versions": {
+      "id": {
+        "title": "Mengenal Asuransi Mobil All Risk (Comprehensive): Manfaat, Perlindungan, dan Contoh Kasus",
+        "description": "Kenali asuransi mobil All Risk atau Comprehensive, cakupan perlindungan, manfaat, serta contoh kasus klaim untuk memahami bagaimana asuransi membantu mengurangi beban biaya perbaikan kendaraan."
+      },
+      "en": {
+        "title": "Understanding Comprehensive (All Risk) Car Insurance: Benefits, Coverage, and Case Examples",
+        "description": "Discover Comprehensive (All Risk) car insurance, its coverage, benefits, and practical claim examples to understand how insurance can help reduce unexpected vehicle repair expenses."
+      },
+      "zh": {
+        "title": "了解综合汽车保险（All Risk / Comprehensive）：保障范围、优势与理赔案例",
+        "description": "了解综合汽车保险（All Risk / Comprehensive）的保障范围、优势及实际理赔示例，认识汽车保险如何帮助车主减轻意外维修费用带来的经济负担。"
+      }
+    }
   }
 ]
