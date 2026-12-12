@@ -773,11 +773,19 @@ html[data-amm-theme=dark] #ammLegalDialog{background:#1e293b;color:#e2e8f0;borde
 @media(max-width:480px){body > footer .amm-legal{font-size:clamp(8px,2.35vw,10px)!important;gap:2px;}#ammLegalDialog{padding:18px;}}
 @media print{#ammLegalDialog,.amm-legal{display:none!important;}}
 </style>
+<style id="admin-article-link-style">
+body > header.site-header .admin-article-link{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;margin-left:auto;padding:6px 12px;border:1px solid #cbd5e1;border-radius:5px;color:#0F4C81;background:transparent;text-decoration:none;font-size:13px;line-height:18px;white-space:nowrap;}
+body > header.site-header .admin-article-link:hover{background:#eff6ff;}
+body > header.site-header .admin-article-link:focus-visible{outline:2px solid #0F4C81;outline-offset:2px;}
+html[data-amm-theme=dark] body > header.site-header .admin-article-link{color:#e2e8f0;border-color:#475569;}
+@media(max-width:768px){body > header.site-header .admin-article-link{padding:5px 6px;font-size:11px;}body > header.site-header > .container.nav-wrapper{gap:5px!important;}}
+</style>
 </head>
 <body>
 <header class="site-header">
         <div class="container nav-wrapper">
             <a class="logo" href="/">Asuransi<span>MobilMudah</span></a>
+            <a class="admin-article-link" href="/admin-artikel">Admin Artikel</a>
             <nav class="nav-links">
             </nav>
     </div>
