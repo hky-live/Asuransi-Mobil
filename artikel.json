@@ -38,5 +38,25 @@
         "description": "了解综合汽车保险（All Risk / Comprehensive）的保障范围、优势及实际理赔示例，认识汽车保险如何帮助车主减轻意外维修费用带来的经济负担。"
       }
     }
+  },
+  {
+    "slug": "asuransi-mobil-tlo",
+    "category": "Edukasi Asuransi",
+    "date": "2026-12-13",
+    "cover": "",
+    "versions": {
+      "id": {
+        "title": "Mengenal Asuransi Mobil All Risk (Comprehensive): Manfaat, Perlindungan, dan Contoh Kasus",
+        "description": "Kenali asuransi mobil Total Loss Only (TLO), manfaat, cakupan perlindungan, batas kerugian minimal 75%, serta contoh kasus klaim akibat kecelakaan berat dan pencurian kendaraan."
+      },
+      "en": {
+        "title": "Understanding Total Loss Only (TLO) Car Insurance: Benefits, Coverage, and Case Examples",
+        "description": "Discover Total Loss Only (TLO) car insurance, its benefits, coverage, the 75% total loss threshold, and practical claim examples involving serious accidents and vehicle theft."
+      },
+      "zh": {
+        "title": "了解全损汽车保险（Total Loss Only / TLO）：保障范围、优势与理赔案例",
+        "description": "了解全损汽车保险（TLO）的保障范围、优势、75%的全损认定标准，以及严重交通事故和车辆被盗的理赔案例。"
+      }
+    }
   }
 ]
