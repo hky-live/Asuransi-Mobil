@@ -780,12 +780,17 @@ body > header.site-header .admin-article-link:focus-visible{outline:2px solid #0
 html[data-amm-theme=dark] body > header.site-header .admin-article-link{color:#e2e8f0;border-color:#475569;}
 @media(max-width:768px){body > header.site-header .admin-article-link{padding:5px 6px;font-size:11px;}body > header.site-header > .container.nav-wrapper{gap:5px!important;}}
 </style>
+<style id="admin-sales-link-style">
+body > header.site-header .admin-sales-link{margin-left:0;}
+@media(max-width:600px){body > header.site-header > .container.nav-wrapper{gap:3px!important;padding:0 5px!important;}body > header.site-header .logo{font-size:clamp(10px,3.3vw,19px)!important;}body > header.site-header .admin-article-link{font-size:clamp(9px,2.6vw,11px);padding:4px 3px;}body > header.site-header .amm-language .amm-trigger{width:54px!important;gap:3px!important;padding:0 3px!important;}body > header.site-header .amm-language .amm-trigger svg{width:14px!important;height:10px!important;}}
+</style>
 </head>
 <body>
 <header class="site-header">
         <div class="container nav-wrapper">
             <a class="logo" href="/">Asuransi<span>MobilMudah</span></a>
             <a class="admin-article-link" href="/admin-artikel">Admin Artikel</a>
+            <a class="admin-article-link admin-sales-link" href="/admin-penjualan">Admin Penjualan</a>
             <nav class="nav-links">
             </nav>
     </div>
