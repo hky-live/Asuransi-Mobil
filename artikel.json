@@ -58,5 +58,25 @@
         "description": "了解全损汽车保险（TLO）的保障范围、优势、75%的全损认定标准，以及严重交通事故和车辆被盗的理赔案例。"
       }
     }
+  },
+  {
+    "slug": "penjualan-mobil-naik-premi-asuransi-turun",
+    "category": "Berita & Edukasi Asuransi",
+    "date": "2026-12-15",
+    "cover": "",
+    "versions": {
+      "id": {
+        "title": "Penjualan Mobil Naik, Premi Asuransi Justru Turun. Apa Artinya bagi Anda?",
+        "description": "Penjualan mobil di Indonesia meningkat 21%, tetapi pendapatan premi asuransi kendaraan justru menurun. Apa penyebabnya dan bagaimana cara memilih perlindungan kendaraan yang tepat tanpa mengorbankan stabilitas keuangan Anda?"
+      },
+      "en": {
+        "title": "Car Sales Are Rising, but Insurance Premiums Are Falling. What Does This Mean for You?",
+        "description": "Indonesia's car sales increased by 21%, while motor insurance premium revenue declined. Discover what is behind this trend and how to choose the right vehicle protection without compromising your financial stability."
+      },
+      "zh": {
+        "title": "汽车销量上涨，保险保费收入却下降，这对您意味着什么？",
+        "description": "印度尼西亚汽车销量增长21%，机动车保险保费收入却出现下降。了解这一现象背后的原因，以及如何选择适合自己的汽车保险，在控制预算的同时维护财务稳定。"
+      }
+    }
   }
 ]
