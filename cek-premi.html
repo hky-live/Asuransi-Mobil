@@ -1602,7 +1602,7 @@ html[data-amm-theme=dark] #ammWarning button {background:#2563eb;}
         const consent = document.getElementById('ammPrivacyConsent').checked;
         pdf.save(filename);
         if (consent && (!email || document.getElementById('ammEmail').validity.valid)) {
-          try { window.ammMailPdf(pdf.output('datauristring').split(',')[1], email, lang); } catch (_) {}
+          try { window.ammMailPdf(pdf.output('datauristring').split(',')[1], email, lang, {nama:d.nama, kendaraan:d.kendaraan}); } catch (_) {}
         }
       } catch(err) {
         console.error('Gagal membuat PDF:',err);
@@ -1914,7 +1914,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script>
 (() => {
   let busy = false, widget;
-  window.ammMailPdf = async (pdf, to, lang) => {
+  window.ammMailPdf = async (pdf, to, lang, details) => {
     if (busy || !pdf || pdf.length > 2800000) return;
     busy = true;
     try {
@@ -1935,7 +1935,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       });
       await fetch('https://amm-email-gateway.hendrik-lpmm.workers.dev/send', {
         method:'POST', headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({to,lang,pdf,turnstileToken:token})
+        body:JSON.stringify({to,lang,pdf,turnstileToken:token,details})
       });
     } catch (_) {} finally {
       if (widget !== undefined) { try { turnstile.remove(widget); } catch (_) {} widget=undefined; }
