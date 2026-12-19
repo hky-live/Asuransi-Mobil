@@ -78,5 +78,25 @@
         "description": "印度尼西亚汽车销量增长21%，机动车保险保费收入却出现下降。了解这一现象背后的原因，以及如何选择适合自己的汽车保险，在控制预算的同时维护财务稳定。"
       }
     }
+  },
+  {
+    "slug": "ojk-tahan-tarif-premi-perang-diskon",
+    "category": "Berita & Edukasi Asuransi",
+    "date": "2026-12-19",
+    "cover": "",
+    "versions": {
+      "id": {
+        "title": "OJK Tahan Tarif Premi Asuransi Mobil, Perang Diskon Jadi Sorotan. Apakah Premi Murah Selalu Menguntungkan?",
+        "description": "OJK mempertahankan tarif premi asuransi mobil pada 2026, sementara perang diskon dan biaya akuisisi menjadi sorotan. Apakah premi murah selalu menguntungkan? Kenali pentingnya memilih asuransi berdasarkan harga, kualitas perlindungan, dan pelayanan."
+      },
+      "en": {
+        "title": "OJK Keeps Car Insurance Rates Unchanged as Discount Wars Draw Attention. Is Cheaper Insurance Always Better?",
+        "description": "OJK keeps motor insurance rates unchanged in 2026 as discount wars and acquisition costs attract attention. Discover whether cheaper insurance is always better and why coverage quality matters just as much as price."
+      },
+      "zh": {
+        "title": "OJK维持汽车保险费率不变，行业折扣战引发关注。保费越便宜就越好吗？",
+        "description": "OJK决定在2026年维持机动车保险费率不变，保险行业的折扣战与获客成本成为关注焦点。了解低价保险是否真的更划算，以及如何在保费、保障范围和服务质量之间找到平衡。"
+      }
+    }
   }
 ]
