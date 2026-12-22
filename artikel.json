@@ -98,5 +98,25 @@
         "description": "OJK决定在2026年维持机动车保险费率不变，保险行业的折扣战与获客成本成为关注焦点。了解低价保险是否真的更划算，以及如何在保费、保障范围和服务质量之间找到平衡。"
       }
     }
+  },
+  {
+    "slug": "tantangan-industri-asuransi-2027",
+    "category": "Berita & Edukasi Asuransi",
+    "date": "2026-12-22",
+    "cover": "",
+    "versions": {
+      "id": {
+        "title": "Industri Asuransi Hadapi 3 Tantangan Besar di 2027. Apa Dampaknya bagi Nasabah?",
+        "description": "OJK mengungkap tiga tantangan besar industri asuransi pada 2027, mulai dari literasi konsumen, kesehatan perusahaan, hingga ketidakpastian ekonomi global. Bagaimana dampaknya bagi pemilik kendaraan dan apa yang perlu diperhatikan sebelum memilih asuransi mobil?"
+      },
+      "en": {
+        "title": "Three Major Challenges Facing the Insurance Industry in 2027. What Do They Mean for Customers?",
+        "description": "OJK identifies three major challenges for Indonesia's insurance industry in 2027, covering consumer awareness, insurer resilience, and global economic uncertainty. Discover what these developments mean for customers and car owners."
+      },
+      "zh": {
+        "title": "2027年保险行业面临三大挑战，这对消费者意味着什么？",
+        "description": "OJK指出，2027年印度尼西亚保险行业将面临三大挑战，包括消费者保险知识、保险公司的经营实力以及全球经济的不确定性。了解这些变化对消费者和汽车车主的影响。"
+      }
+    }
   }
 ]
